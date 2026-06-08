@@ -27,6 +27,9 @@ pretrained/
 slurm*/
 *.png
 *.jpg
+# but keep study deliverables (figures produced by study/toy)
+!study/figures/
+!study/figures/*.png
 
 *.ckpt
 

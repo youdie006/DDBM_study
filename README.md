@@ -1,5 +1,12 @@
 # Denoising Diffusion Bridge Models (ICLR 2024)
 
+> **Study fork.** This repo root is the upstream
+> [alexzhou907/DDBM](https://github.com/alexzhou907/DDBM) code, kept unmodified as a
+> reference. My own study notes and runnable experiments live in
+> [`study/`](study/README.md): a code/math walkthrough, a from-scratch 2D
+> reimplementation of the VE bridge, and a single-GPU smoke test of the real model
+> (no MPI, no flash-attn). Start at [`study/README.md`](study/README.md).
+
 Official Implementation of [Denoising Diffusion Bridge Models](https://arxiv.org/abs/2309.16948). 
 
 <p align="center">
