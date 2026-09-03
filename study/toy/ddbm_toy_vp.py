@@ -116,7 +116,7 @@ def get_d_vp(x, denoised, x_T, std_t, logsnr_t, logsnr_T, logs_t, logs_T, s_t_de
 
 
 @th.no_grad()
-def sample_heun_vp(model, bridge, xT, steps=40, rho=7.0, churn_step_ratio=0.0, w=1.0):
+def sample_heun_vp(model, bridge, xT, steps=40, rho=7.0, churn_step_ratio=0.0, w=1.0, record_path=False):
     device = xT.device
     sm = bridge.sigma_max
     bd, bm = bridge.beta_d, bridge.beta_min
@@ -127,6 +127,7 @@ def sample_heun_vp(model, bridge, xT, steps=40, rho=7.0, churn_step_ratio=0.0, w
 
     x = xT.clone()
     s_in = x.new_ones(x.shape[0])
+    path = [x.clone().cpu()] if record_path else None
 
     def dn(xx, sig):
         return th.clamp(denoise(model, bridge, xx, sig * s_in, xT), -3, 3)
@@ -141,6 +142,8 @@ def sample_heun_vp(model, bridge, xT, steps=40, rho=7.0, churn_step_ratio=0.0, w
             d1, gt2 = drift(x, sigmas[i], stoch=True)
             dt = sigma_hat - sigmas[i]
             x = x + d1 * dt + th.randn_like(x) * (dt.abs() ** 0.5) * gt2.sqrt()
+            if record_path:
+                path.append(x.clone().cpu())
         else:
             sigma_hat = sigmas[i]
         d = drift(x, sigma_hat)
@@ -151,7 +154,9 @@ def sample_heun_vp(model, bridge, xT, steps=40, rho=7.0, churn_step_ratio=0.0, w
             x2 = x + d * dt
             d2 = drift(x2, sigmas[i + 1])
             x = x + (d + d2) / 2 * dt
-    return x
+        if record_path:
+            path.append(x.clone().cpu())
+    return x, path
 
 
 def main():
@@ -206,7 +211,7 @@ def main():
         model = Denoiser().to(device)
         print(f"training {name} ...")
         train(model, bridge, x0, xT, args.steps, args.bs, args.lr, device)
-        det = sampler(model, bridge, xTte, steps=args.sample_steps, churn_step_ratio=0.0)
+        det, _ = sampler(model, bridge, xTte, steps=args.sample_steps, churn_step_ratio=0.0)
         ed = energy_distance(det, x0te)
         results[name] = (det.cpu().numpy(), ed)
         print(f"  {name} ODE energy_dist = {ed:.4f}")
