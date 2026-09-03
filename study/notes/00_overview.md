@@ -70,5 +70,8 @@ source image while denoising the bridge state.
    `notes/01`, `toy/ddbm_toy.py`, `figures/`.
 3. [x] Confirm the real upstream model runs on this machine (VE + VP) -
    `run_upstream/smoke_test.py`.
-4. [ ] (optional) VP toy variant; quantitative metric on the toy; small local
-   image run if a dataset is downloaded.
+4. [x] Quantitative metric (energy distance) + sampler study on the toy -
+   `notes/02`, `toy/sampler_study.py`.
+5. [x] VP toy variant and a like-for-like VE/VP comparison - `notes/03`,
+   `toy/ddbm_toy_vp.py`.
+6. [ ] (optional) small local image run if a dataset is downloaded.

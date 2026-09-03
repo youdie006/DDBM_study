@@ -178,4 +178,5 @@ Transport trajectories from source (black x) to target (green):
 | released checkpoints | - | e2h, DIODE |
 
 The toy implements VE for transparency. The smoke test exercises both VE and VP on
-the real network. A VP toy is the natural next extension (roadmap item in `00`).
+the real network. The VP toy port and a like-for-like VE/VP comparison are in
+`notes/03`.
