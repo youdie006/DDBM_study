@@ -44,3 +44,7 @@ AGENTS.md
 
 # Local AI agent/tooling artifacts
 .kombai/
+
+# README teaser image
+!assets/
+!assets/*.png
